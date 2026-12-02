@@ -72,12 +72,12 @@ pip install -r requirements.txt
 ```
 Note that `spectral-cube` is missing from `requirements.txt` in this version and has to be installed separately.
 
-## Important things to keep in mind:
-- TIPSY assumes that the protostar (center of gravity) is in the spatial center of the cube. This can be handled by centering the cube before loading it in TIPSY.
-- Fitting results can be quite sensitive to the given systemic velocity of the source. Therefore, some care should be taken when estimating the systemic velocity (e.g., fitting gaussian to just the disk spectra from a non-absropbed tracer).
-- The expression for $f_u$, the fraction of molecules in the upper energy level, used in [Gupta et al. (2024)](https://ui.adsabs.harvard.edu/abs/2024A%26A...683A.133G/abstract) and in earlier versions of the tutorial notebooks was incorrect. The correct expression, assuming LTE, is
+## Things to keep in mind:
+- **Stellar location**: TIPSY assumes that the protostar (center of gravity) is in the spatial center of the cube. This can be handled by centering the cube before loading it in TIPSY.
+- **Systemic velocity**: Fitting results can be quite sensitive to the given systemic velocity of the source. Therefore, some care should be taken when estimating the systemic velocity (e.g., fitting gaussian to just the disk spectra from a non-absropbed tracer).
+- **Fraction of molecular in upper energy level correction**: The expression for $f_u$, the fraction of molecules in the upper energy level, used in [Gupta et al. (2024)](https://ui.adsabs.harvard.edu/abs/2024A%26A...683A.133G/abstract) and in earlier versions of the tutorial notebooks was incorrect. The correct expression, assuming LTE, is
 
-  $$f_u = \frac{g_u \, e^{-E_u/T}}{Q(T)}$$
+  $$f_u = \frac{g_u e^{-E_u/T}}{Q(T)}$$
 
   where $E_u$ is the upper-level energy in K, $Q(T)$ is the partition function, and $g_u$ is the upper-level degeneracy. The tutorial notebooks have been corrected accordingly. 
 
